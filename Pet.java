@@ -1,29 +1,51 @@
 public class Pet {
-public static void main(String[] args) {
     
-}
-    // 1. ATRIBUTOS
-    public String nome;
-    public String especie;
-    public int idade;
-    public double peso;
+    // 1. ATRIBUTOS PRIVADOS (Totalmente protegidos)
+    private String nome;
+    private String especie;
+    private int idade;
+    private double peso;
 
-    // 2. CONSTRUTOR
-    public Pet(String nomeInformado, String especieInformada, int idadeInformada, double pesoInformado) {
-        this.nome = nomeInformado;
-        this.especie = especieInformada;
-        this.idade = idadeInformada;
-        this.peso = pesoInformado;
-
+    // 2. CONSTRUTOR (Preenche os dados ao nascer)
+    public Pet(String nome, String especie, int idade, double peso) {
+        this.nome = nome;
+        this.especie = especie;
+        this.setIdade(idade); // Passa pela validação do setter já no nascimento
+        this.peso = peso;
     }
 
-    // 3. MÉTODO PARA EXIBIR
+    // 3. GETTER E SETTER (Apenas para o que realmente precisa ser alterado/lido)
+    public int getIdade() {
+        return idade;
+    }
+
+    public void setIdade(int idade) {
+        if (idade >= 0) {
+            this.idade = idade;
+        } else {
+            System.out.println("Idade inválida!");
+        }
+    }
+
+    // 4. MÉTODOS DE AÇÃO
     public void exibirFicha() {
         System.out.println("--- FICHA DO PET ---");
         System.out.println("Nome: " + this.nome);
         System.out.println("Espécie: " + this.especie);
-        System.out.println("Peso: " + this.peso);
-        System.out.println("Idade: " + this.idade);
+        System.out.println("Idade: " + this.idade + " anos");
+        System.out.println("Peso: " + this.peso + " kg");
+    }
 
+    // 5. MÉTODO MAIN (Onde roda os testes)
+    public static void main(String[] args) {
+        Pet meuPet = new Pet("Vincenzo", "Golden Retriever", 5, 15.0);
+        meuPet.exibirFicha();
+
+        System.out.println("\n--- TESTANDO VALIDAÇÕES DE IDADE ---");
+
+        meuPet.setIdade(-3); // Bloqueia a alteração
+        meuPet.setIdade(6);  // Aceita a alteração
+        
+        System.out.println("Nova idade (via Get): " + meuPet.getIdade() + " anos");
     }
 }
