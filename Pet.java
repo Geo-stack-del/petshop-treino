@@ -34,6 +34,22 @@ public class Pet {
         System.out.println("Espécie: " + this.especie);
         System.out.println("Idade: " + this.idade + " anos");
         System.out.println("Peso: " + this.peso + " kg");
+<<<<<<< HEAD
+    }
+
+    // 5. MÉTODO MAIN (Onde roda os testes)
+    public static void main(String[] args) {
+        Pet meuPet = new Pet("Vincenzo", "Golden Retriever", 5, 15.0);
+        meuPet.exibirFicha();
+
+        System.out.println("\n--- TESTANDO VALIDAÇÕES DE IDADE ---");
+
+        meuPet.setIdade(-3); // Bloqueia a alteração
+        meuPet.setIdade(6);  // Aceita a alteração
+        
+        System.out.println("Nova idade (via Get): " + meuPet.getIdade() + " anos");
+=======
+>>>>>>> bcf06836359ad41f1d7af1bc7caae354292f94ca
     }
 
     // 5. MÉTODO MAIN (Onde roda os testes)
